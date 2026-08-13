@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epd-todo"
+version = "0.1.0"
+description = "把待办清单推送到 EPD-nRF5 蓝牙墨水屏的命令行工具 (BLE, CRC 分块传输)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ahs" }]
+keywords = ["e-paper", "e-ink", "epd", "nrf5", "ble", "todo"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "bleak>=0.22",
+    "pillow>=10",
+]
+
+[project.scripts]
+epd-todo = "epd_todo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/aipojing/epd-todo"
+
+[tool.setuptools.packages.find]
+where = ["src"]
